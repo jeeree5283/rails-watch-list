@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <h1><%= @list.name %></h1>
+  <hr>
+  <div class="d-flex justify-content-end mb-3">
+    <%= link_to "Add a movie", "/lists/#{@list.id}/bookmarks/new", class: "btn btn-success" %>
+  </div>
+  <div class="row">
+    <% @list.bookmarks.each do |bookmark| %>
+      <% movie = bookmark.movie %>
+      <div class="col-md-2">
+        <div class="card mb-3">
+          <img src="<%= movie.poster_url %>" class="card-img-top movie-poster" alt="<%= movie.title %>">
+          <div class="card-body">
+            <h5><%= movie.title %></h5>
+            <p><%= movie.rating %></p>
+            <p><%= bookmark.comment  %></p>
+            <%= link_to bookmark_path(bookmark), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: "text-danger ms-2" do %>
+              Remove
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <hr>
+  <p><%= link_to "← Back to all list", "/lists" %></p>
+</div>

@@ -1,0 +1,13 @@
+<div class="container mt-5">
+  <div class="row jusify-content-center">
+    <div class="col-md-6 offset-md-3 bg-light p-5 rounded">
+      <h1>Add a new List</h1>
+
+      <%= simple_form_for (@list) do |f| %>
+        <%= f.input :name %>
+        <%= f.submit "Create List", class: "btn btn-primary" %>
+        <%= link_to "Cancel", "/lists", class: "btn btn-danger ms-2" %>
+      <% end %>
+    </div>
+  </div>
+</div>

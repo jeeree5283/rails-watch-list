@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  <div class="row jusify-content-center">
+    <div class="col-md-6 offset-md-3 bg-light p-5 rounded">
+      <h1>Add a new bookmark</h1>
+
+      <%= simple_form_for([@list, @bookmark]) do |f| %>
+      <ul>
+        <% @bookmark.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+        <%= f.input :comment %>
+        <%= f.association :movie %>
+        <%= f.submit "Create bookmark", class: "btn btn-primary" %>
+        <%= link_to "Cancel", "/lists/#{@list.id}/", class: "btn btn-danger ms-2" %>
+      <% end %>
+    </div>
+  </div>
+</div>
